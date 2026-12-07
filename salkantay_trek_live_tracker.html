@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salkantay Trek 5-Day Live Tracker | Dec 7–11, 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            andean: {
+              slate: '#0f172a',
+              deep: '#162032',
+              card: '#1e293b',
+              border: '#334155',
+              gold: '#f59e0b',
+              terracotta: '#ea580c',
+              emerald: '#10b981',
+              glacier: '#38bdf8',
+              mist: '#94a3b8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b1120;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    /* Custom subtle range slider */
+    input[type=range] {
+      -webkit-appearance: none;
+      background: transparent;
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      border: 1px solid #334155;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 22px;
+      width: 22px;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 3px solid #0f172a;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.7);
+      margin-top: -8px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type=range]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      70% { transform: scale(2.2); opacity: 0; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    .pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    .glass-panel {
+      background: rgba(30, 41, 59, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+    /* Hide scrollbar for clean horizontal day tabs on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500 selection:text-slate-900">
+
+  <!-- Top Expedition Banner -->
+  <header class="border-b border-slate-800/90 bg-slate-950/80 sticky top-0 z-40 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-950 font-bold">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 20l5.5-9 4 6 3.5-5L21 20H3z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif text-lg sm:text-xl font-bold tracking-tight text-white">Salkantay Trek Live</h1>
+            <span id="liveModeBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              LIVE
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Machu Picchu Reservations • Dec 7 – Dec 11, 2026</p>
+        </div>
+      </div>
+
+      <!-- Dual Clocks & Share Action -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <div class="flex items-center gap-2 sm:gap-3 bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-1.5">
+          <div class="text-right">
+            <div class="text-[10px] uppercase tracking-wider text-amber-400 font-semibold">Peru (PET)</div>
+            <div id="peruClock" class="font-mono text-xs sm:text-sm font-semibold text-white">--:--:--</div>
+          </div>
+          <div class="h-6 w-px bg-slate-800"></div>
+          <div class="text-right">
+            <div class="text-[10px] uppercase tracking-wider text-sky-400 font-semibold">London (GMT)</div>
+            <div id="londonClock" class="font-mono text-xs sm:text-sm font-semibold text-white">--:--:--</div>
+          </div>
+        </div>
+
+        <button id="copyStatusBtn" onclick="copyShareUpdate()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-amber-500/20 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          <span id="copyBtnText">Share Update</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Hero Status Card: Where They Are Right Now -->
+    <section class="relative overflow-hidden rounded-2xl border border-slate-700/70 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800/90 p-5 sm:p-7 shadow-2xl">
+      <div class="absolute -right-20 -top-20 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="statusDayPill" class="px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold tracking-wide uppercase">
+              Day 1 • Mon, Dec 7
+            </span>
+            <span id="statusDateDisplay" class="text-xs font-mono text-slate-400">
+              10:33 AM PET / 3:33 PM GMT
+            </span>
+          </div>
+
+          <h2 id="currentStageTitle" class="font-serif text-2xl sm:text-4xl font-bold text-white leading-tight">
+            Climbing toward Humantay Lake
+          </h2>
+
+          <p id="currentStageDesc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Working their way up the steep, rocky switchbacks from Soraypampa toward the turquoise glacial lagoon at 4,200m.
+          </p>
+
+          <!-- Next Milestone Callout -->
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-slate-300 bg-slate-950/60 border border-slate-800 rounded-xl px-3.5 py-2.5">
+            <div class="flex items-start sm:items-center gap-2.5">
+              <span class="text-amber-400 font-semibold shrink-0">UP NEXT:</span>
+              <span id="nextMilestoneText">Reach Humantay Lake shore (~11:30 AM PET / 4:30 PM GMT) for photos & rest before descending to Quiswarniyoc Camp.</span>
+            </div>
+            <div id="nextCountdownBadge" class="shrink-0 font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 self-start sm:self-center">
+              in --m
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Telemetry Metrics -->
+        <div class="grid grid-cols-3 lg:grid-cols-1 gap-2.5 sm:gap-3 lg:w-64 shrink-0">
+          <div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-3 sm:p-3.5">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Est. Elevation</div>
+            <div class="mt-0.5 flex items-baseline gap-1">
+              <span id="currentElevation" class="font-mono text-xl sm:text-2xl font-bold text-amber-400">4,110</span>
+              <span class="text-xs text-slate-400">m</span>
+            </div>
+            <div id="elevationFeet" class="text-[11px] text-slate-500 font-mono">13,484 ft</div>
+          </div>
+
+          <div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-3 sm:p-3.5">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Trek Progress</div>
+            <div class="mt-0.5 flex items-baseline gap-1">
+              <span id="trekProgressPct" class="font-mono text-xl sm:text-2xl font-bold text-emerald-400">12</span>
+              <span class="text-xs text-slate-400">%</span>
+            </div>
+            <div class="w-full bg-slate-800 h-1.5 rounded-full mt-1.5 overflow-hidden">
+              <div id="trekProgressBar" class="bg-emerald-400 h-full rounded-full transition-all duration-500" style="width: 12%"></div>
+            </div>
+            <div id="terrainBrief" class="text-[10px] text-slate-400 mt-1 truncate">Steep rocky switchbacks</div>
+          </div>
+
+          <div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-3 sm:p-3.5">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Zone Climate</div>
+            <div id="zoneTemp" class="mt-0.5 font-mono text-lg sm:text-xl font-bold text-sky-300">9°C / 48°F</div>
+            <div id="zoneWeatherShort" class="text-[11px] text-slate-400 truncate">Crisp alpine clouds</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Time Travel / Simulation Bar -->
+      <div class="relative z-10 mt-6 pt-5 border-t border-slate-800/80">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Expedition Timeline Scrubber</span>
+            <span id="simNotice" class="hidden text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-medium">Simulated Time</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="jumpToDay(1)" class="px-2 py-1 text-[11px] rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">D1</button>
+            <button onclick="jumpToDay(2)" class="px-2 py-1 text-[11px] rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">D2</button>
+            <button onclick="jumpToDay(3)" class="px-2 py-1 text-[11px] rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">D3</button>
+            <button onclick="jumpToDay(4)" class="px-2 py-1 text-[11px] rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">D4</button>
+            <button onclick="jumpToDay(5)" class="px-2 py-1 text-[11px] rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">D5</button>
+            <button id="resetLiveBtn" onclick="resetToLive()" class="hidden px-2.5 py-1 text-[11px] font-semibold rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition cursor-pointer">
+              Reset to Live Now
+            </button>
+          </div>
+        </div>
+        <input id="timeSlider" type="range" min="0" max="1000" value="0" class="w-full" oninput="handleSliderInput(this.value)" />
+        <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
+          <span>Mon Dec 7 (5am PET)</span>
+          <span>Tue Dec 8 (Pass 4,700m)</span>
+          <span>Wed Dec 9 (Jungle)</span>
+          <span>Thu Dec 10 (Llactapata)</span>
+          <span>Fri Dec 11 (Machu Picchu)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Day Elevation Profile SVG Visualization -->
+    <section class="glass-panel rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-white">5-Day Altitude & Route Profile</h3>
+          <p class="text-xs text-slate-400">From high Andean glaciers (4,700m) down into the Peruvian cloud forest (2,000m)</p>
+        </div>
+        <div class="flex items-center gap-4 text-xs">
+          <span class="flex items-center gap-1.5 text-slate-300">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Group Position
+          </span>
+          <span class="flex items-center gap-1.5 text-slate-400">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400/50"></span> Campsite / Key Stop
+          </span>
+        </div>
+      </div>
+
+      <div class="w-full overflow-x-auto no-scrollbar">
+        <div class="min-w-[680px]">
+          <svg id="elevationSvg" viewBox="0 0 900 250" class="w-full h-auto select-none">
+            <defs>
+              <linearGradient id="mountainGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35" />
+                <stop offset="60%" stop-color="#0ea5e9" stop-opacity="0.12" />
+                <stop offset="100%" stop-color="#0f172a" stop-opacity="0.0" />
+              </linearGradient>
+              <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="32%" stop-color="#f59e0b" />
+                <stop offset="65%" stop-color="#10b981" />
+                <stop offset="100%" stop-color="#fbbf24" />
+              </linearGradient>
+            </defs>
+
+            <!-- Horizontal Altitude Grid Lines -->
+            <g stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4">
+              <line x1="50" y1="30" x2="870" y2="30" />
+              <line x1="50" y1="75" x2="870" y2="75" />
+              <line x1="50" y1="120" x2="870" y2="120" />
+              <line x1="50" y1="165" x2="870" y2="165" />
+              <line x1="50" y1="210" x2="870" y2="210" />
+            </g>
+
+            <!-- Altitude Y-Axis Labels -->
+            <g fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="end">
+              <text x="42" y="34">4,800m</text>
+              <text x="42" y="79">4,000m</text>
+              <text x="42" y="124">3,200m</text>
+              <text x="42" y="169">2,400m</text>
+              <text x="42" y="214">1,600m</text>
+            </g>
+
+            <!-- Day Divider Vertical Lines -->
+            <g stroke="#334155" stroke-width="1" opacity="0.6">
+              <line x1="230" y1="20" x2="230" y2="215" />
+              <line x1="415" y1="20" x2="415" y2="215" />
+              <line x1="575" y1="20" x2="575" y2="215" />
+              <line x1="745" y1="20" x2="745" y2="215" />
+            </g>
+
+            <!-- Day Header Labels -->
+            <g fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">
+              <text x="140" y="16">DAY 1 • DEC 7</text>
+              <text x="322" y="16">DAY 2 • DEC 8</text>
+              <text x="495" y="16">DAY 3 • DEC 9</text>
+              <text x="660" y="16">DAY 4 • DEC 10</text>
+              <text x="810" y="16">DAY 5 • DEC 11</text>
+            </g>
+
+            <!-- Elevation Area & Stroke Path (Populated via JS for precision) -->
+            <path id="elevationArea" d="" fill="url(#mountainGrad)" />
+            <path id="elevationLine" d="" fill="none" stroke="url(#lineGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Waypoint Nodes Container -->
+            <g id="waypointNodes"></g>
+
+            <!-- Live Pulsing Group Marker -->
+            <g id="liveMarkerGroup" transform="translate(150, 80)">
+              <circle r="10" fill="#f59e0b" class="pulse-ring"></circle>
+              <circle r="6" fill="#f59e0b" stroke="#0f172a" stroke-width="2"></circle>
+              <rect x="-36" y="-27" width="72" height="17" rx="4" fill="#f59e0b" />
+              <text id="markerLabel" x="0" y="-15" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" text-anchor="middle">4,110m</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Grid: Detailed Day-by-Day Itinerary + Weather & Advisories -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- Left 2 Columns: Interactive 5-Day Itinerary -->
+      <section class="lg:col-span-2 glass-panel rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-serif text-xl font-bold text-white">Day-by-Day Itinerary & Schedule</h3>
+          <span class="text-xs text-slate-400">All times shown in PET & GMT</span>
+        </div>
+
+        <!-- Day Selector Tabs -->
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="dayTabs">
+          <button onclick="selectDayTab(1)" data-day="1" class="day-tab shrink-0 px-4 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer">
+            Day 1 • Mon Dec 7
+          </button>
+          <button onclick="selectDayTab(2)" data-day="2" class="day-tab shrink-0 px-4 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer">
+            Day 2 • Tue Dec 8
+          </button>
+          <button onclick="selectDayTab(3)" data-day="3" class="day-tab shrink-0 px-4 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer">
+            Day 3 • Wed Dec 9
+          </button>
+          <button onclick="selectDayTab(4)" data-day="4" class="day-tab shrink-0 px-4 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer">
+            Day 4 • Thu Dec 10
+          </button>
+          <button onclick="selectDayTab(5)" data-day="5" class="day-tab shrink-0 px-4 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer">
+            Day 5 • Fri Dec 11
+          </button>
+        </div>
+
+        <!-- Selected Day Content Container -->
+        <div id="dayDetailContainer" class="space-y-4">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- Right Column: Weather, Altitude & Expedition Notes -->
+      <aside class="space-y-6">
+
+        <!-- Live Weather & Conditions Card -->
+        <div class="glass-panel rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-lg font-bold text-white">Local Zone Weather</h3>
+            <span id="weatherZoneBadge" class="px-2 py-0.5 text-[11px] rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 font-medium">High Alpine Zone</span>
+          </div>
+
+          <!-- Dynamic Live Zone Advisory -->
+          <div id="dynamicWeatherBox" class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span id="dynamicWeatherTitle" class="font-semibold text-amber-300 text-xs sm:text-sm">Active Zone Conditions</span>
+              <span id="dynamicWeatherMetric" class="font-mono text-xs text-amber-200">9°C • Thin Air</span>
+            </div>
+            <p id="dynamicWeatherBody" class="text-slate-200 text-xs leading-relaxed">
+              Crisp mountain air above 4,000m. Morning visibility is clearest before afternoon clouds and rain build after 3:00 PM PET.
+            </p>
+          </div>
+
+          <div class="space-y-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-amber-400">Day 1 Afternoon Rain Window</span>
+                <span class="font-mono text-xs text-slate-400">3 PM – 9 PM PET</span>
+              </div>
+              <p class="text-slate-300 text-xs leading-relaxed">
+                Scattered thunderstorms and heavy rain roll into Soraypampa after 3:00 PM PET (8:00 PM GMT). Leaving Mollepata at 07:46 PET keeps them safely at Quiswarniyoc Camp before the storm hits.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-sky-300">Overnight Alpine Cold</span>
+                <span class="font-mono text-xs text-slate-400">0°C to 5°C</span>
+              </div>
+              <p class="text-slate-300 text-xs leading-relaxed">
+                At Quiswarniyoc Camp (4,000m), pre-dawn temperatures dip near freezing (0°C to -1°C). Sleeping huts and sub-zero sleeping bags are provided.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-emerald-400">Days 3–5 Cloud Forest Shift</span>
+                <span class="font-mono text-xs text-slate-400">18°C to 24°C</span>
+              </div>
+              <p class="text-slate-300 text-xs leading-relaxed">
+                Once past Salkantay Pass on Day 2 afternoon, they drop 2,700m into warm, humid jungle terrain with coffee plantations, waterfalls, and tropical temperatures.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Signal / Comms Expectation Card -->
+        <div class="glass-panel rounded-2xl p-5 space-y-3">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+            </svg>
+            <h3 class="font-serif text-base font-bold text-white">When Will They Have Signal?</h3>
+          </div>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li class="flex items-start gap-2">
+              <span class="text-amber-400 font-bold">•</span>
+              <span><strong>Days 1 & 2:</strong> Very limited/no cell signal after Mollepata. Paid satellite Wi-Fi is sometimes available at Quiswarniyoc & Chawllay camps.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-400 font-bold">•</span>
+              <span><strong>Day 3 Evening:</strong> Intermittent Wi-Fi/signal returns around Lucmabamba Camp (2,000m).</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-sky-400 font-bold">•</span>
+              <span><strong>Day 4 Afternoon & Day 5:</strong> Full 4G & hotel Wi-Fi in Aguas Calientes and Machu Picchu!</span>
+            </li>
+          </ul>
+        </div>
+
+      </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="pt-4 pb-8 text-center text-xs text-slate-500 border-t border-slate-800/60">
+      <p>Salkantay Trek 5-Day Live Expedition Tracker • Itinerary via Machu Picchu Reservations • Times synced to PET (UTC-5) & GMT (UTC+0)</p>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-emerald-500 text-slate-950 font-semibold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span>Status copied! Ready to paste into WhatsApp or iMessage.</span>
+  </div>
+
+  <script>
+    /**
+     * Expedition Timeline Dataset
+     * All timestamps are stored in UTC milliseconds.
+     * Note: Peru (PET) is UTC-5 year-round; London (GMT) is UTC+0 in December.
+     * Mon Dec 7, 2026 05:00 PET == 2026-12-07T10:00:00Z
+     */
+    const TREK_START_UTC = Date.UTC(2026, 11, 7, 10, 0, 0); // Dec 7, 2026 10:00 UTC (5:00 AM PET)
+    const TREK_END_UTC   = Date.UTC(2026, 11, 12, 3, 0, 0); // Dec 11, 2026 22:00 PET (Dec 12 03:00 UTC)
+
+    // Granular chronological milestones for real-time interpolation & elevation mapping
+    const TIMELINE_EVENTS = [
+      {
+        utc: Date.UTC(2026, 11, 7, 10, 0), // 05:00 PET
+        day: 1, elev: 3400, x: 60,
+        title: "Departing Cusco by Van",
+        desc: "Early morning hotel pickup in Cusco (3,400m) and setting off along the scenic valley road toward Mollepata.",
+        next: "Arrive in Mollepata (~7:35 AM PET / 12:35 PM GMT) for breakfast and trail supplies.",
+        terrain: "Paved mountain highway",
+        temp: "13°C / 55°F", weather: "Mostly cloudy valley drive",
+        zoneLabel: "Cusco Valley (3,400m)",
+        zoneAdvice: "Cool early-morning departure from Cusco. Rain chance is low (10%) during the morning drive into the Apurímac Valley."
+      },
+      {
+        utc: Date.UTC(2026, 11, 7, 12, 35), // 07:35 PET
+        day: 1, elev: 2800, x: 92,
+        title: "Breakfast Stop in Mollepata",
+        desc: "Refueling with breakfast in Mollepata (2,800m) and grabbing last-minute trail snacks and water before heading up the mountain road.",
+        next: "Depart Mollepata at 7:46 AM PET (12:46 PM GMT) for the 1-hour dirt road climb to the trailhead.",
+        terrain: "Valley town stop",
+        temp: "14°C / 57°F", weather: "Mild & dry morning",
+        zoneLabel: "Mollepata Valley (2,800m)",
+        zoneAdvice: "Mild and dry morning window in Mollepata before climbing up into high alpine elevations."
+      },
+      {
+        utc: Date.UTC(2026, 11, 7, 12, 46), // 07:46 PET (Confirmed departure)
+        day: 1, elev: 3100, x: 108,
+        title: "Mountain Drive to Challacancha / Soraypampa",
+        desc: "Left Mollepata at 07:46 PET! Winding up the steep dirt mountain road toward the high-altitude trailhead.",
+        next: "Arrive at trailhead (~8:45 AM PET / 1:45 PM GMT) to meet horsemen and hike into Quiswarniyoc Camp.",
+        terrain: "Steep mountain dirt road",
+        temp: "11°C / 52°F", weather: "Climbing into cool mountain air",
+        zoneLabel: "Alpine Approach (3,100–3,850m)",
+        zoneAdvice: "Rapidly gaining altitude out of the valley floor. Temperature drops noticeably as they approach Soraypampa."
+      },
+      {
+        utc: Date.UTC(2026, 11, 7, 13, 45), // 08:45 PET
+        day: 1, elev: 3900, x: 126,
+        title: "Hike into Soraypampa & Quiswarniyoc Camp",
+        desc: "Meeting the horsemen at Soraypampa (3,900m), loading duffels onto mules, and walking into Quiswarniyoc Camp (4,000m) to set up.",
+        next: "Set off on the steep ascent to Humantay Lake (4,200m) at 9:45 AM PET (2:45 PM GMT).",
+        terrain: "High-altitude alpine trail",
+        temp: "10°C / 50°F", weather: "Crisp high-altitude air",
+        zoneLabel: "Soraypampa Basin (3,900m)",
+        zoneAdvice: "Thin air at nearly 4,000m. Morning cloud cover is light, giving clear views of the surrounding snow peaks."
+      },
+      {
+        utc: Date.UTC(2026, 11, 7, 14, 45), // 09:45 PET
+        day: 1, elev: 4100, x: 146,
+        title: "Climbing toward Humantay Lake",
+        desc: "Working their way up the steep, rocky switchbacks from Soraypampa toward the turquoise glacial lagoon at 4,200m.",
+        next: "Reach Humantay Lake shore (~11:30 AM PET / 4:30 PM GMT) for photos & breather.",
+        terrain: "Steep rocky switchbacks",
+        temp: "9°C / 48°F", weather: "Partly cloudy, thin air",
+        zoneLabel: "Humantay Ascent (4,100m)",
+        zoneAdvice: "Slow, steady pacing on loose stones and dirt switchbacks. Best visibility window before afternoon clouds build."
+      },
+      {
+        utc: Date.UTC(2026, 11, 7, 16, 30), // 11:30 PET
+        day: 1, elev: 4200, x: 168,
+        title: "At Humantay Lake (4,200m) & Descent",
+        desc: "Taking in the vibrant turquoise glacial waters of Humantay Lake beneath snow-capped Mount Humantay before descending back to camp.",
+        next: "Arrive back at Quiswarniyoc Camp (~1:15 PM PET / 6:15 PM GMT) for a hot lunch.",
+        terrain: "Glacial moraine & descent",
+        temp: "8°C / 46°F", weather: "Breezy glacial basin",
+        zoneLabel: "Humantay Lake (4,200m)",
+        zoneAdvice: "Breezy and chilly by the glacial water; clouds begin thickening by midday as they start heading down."
+      },
+      {
+        utc: Date.UTC(2026, 11, 7, 18, 15), // 13:15 PET
+        day: 1, elev: 4000, x: 196,
+        title: "Hot Lunch at Quiswarniyoc Camp (4,000m)",
+        desc: "Safely off the exposed mountain trail and sitting down for lunch at Quiswarniyoc Camp right as afternoon showers build.",
+        next: "Afternoon shelter & rest during peak rain/storms (2:30–8:00 PM PET).",
+        terrain: "High-altitude base camp",
+        temp: "10°C / 50°F", weather: "Afternoon showers building",
+        zoneLabel: "Quiswarniyoc Camp (4,000m)",
+        zoneAdvice: "Rain probability climbs toward 80% through the afternoon—great timing to be under cover in camp."
+      },
+      {
+        utc: Date.UTC(2026, 11, 7, 19, 30), // 14:30 PET
+        day: 1, elev: 4000, x: 222,
+        title: "Afternoon Shelter, Dinner & Overnight (4,000m)",
+        desc: "Resting inside the glass-roofed cabanas/tents during afternoon rain and scattered storms, followed by dinner and an early sleep (0°C to 5°C overnight).",
+        next: "Day 2 early wake-up with hot coca tea at 5:00 AM PET (10:00 AM GMT).",
+        terrain: "Sheltered alpine camp",
+        temp: "3°C / 37°F", weather: "Evening rain, cold night (0–5°C)",
+        zoneLabel: "Quiswarniyoc Overnight (4,000m)",
+        zoneAdvice: "Heaviest rain/thunderstorms taper off by 9:00 PM PET, followed by clear, near-freezing pre-dawn air (0°C to 5°C)."
+      },
+      // DAY 2: Tue Dec 8
+      {
+        utc: Date.UTC(2026, 11, 8, 10, 0), // 05:00 PET
+        day: 2, elev: 4000, x: 238,
+        title: "Day 2 Wake-Up & Coca Tea at Camp",
+        desc: "Waking up to hot coca tea delivered to their tents at 4,000m, packing duffels, and fueling up for the Queen Stage.",
+        next: "Begin the steep 'Seven Snakes' ascent to Salkantay Pass at 6:00 AM PET (11:00 AM GMT).",
+        terrain: "High alpine camp prep",
+        temp: "1°C / 34°F", weather: "Crisp pre-dawn chill",
+        zoneLabel: "Quiswarniyoc Dawn (4,000m)",
+        zoneAdvice: "Coldest hour of the day near 0°C–1°C. Dry early morning window ideal for tackling the high pass."
+      },
+      {
+        utc: Date.UTC(2026, 11, 8, 11, 0), // 06:00 PET
+        day: 2, elev: 4400, x: 268,
+        title: "Climbing 'Seven Snakes' to Salkantay Pass",
+        desc: "Ascending the famous steep zig-zag trail below the massive glaciated face of Mount Salkantay (6,271m).",
+        next: "Summit Salkantay Pass (4,700m) around 9:30 AM PET (2:30 PM GMT).",
+        terrain: "Steep rocky switchbacks",
+        temp: "4°C / 39°F", weather: "Crisp high-altitude climb",
+        zoneLabel: "Salkantay Ascent (4,400m)",
+        zoneAdvice: "Highest exertion segment of the trek. Thin oxygen at 4,400m+ requires slow, rhythmic breathing."
+      },
+      {
+        utc: Date.UTC(2026, 11, 8, 14, 30), // 09:30 PET
+        day: 2, elev: 4700, x: 295,
+        title: "Salkantay Pass (4,700m) & Descent to Lunch",
+        desc: "Reached the highest point of the trek (4,700m / 15,420ft)! Celebrating with glacier views before descending rocky moraine toward Wayracmachay (3,850m) for lunch.",
+        next: "Continue descending into lush cloud forest toward Chawllay Camp at 1:00 PM PET (6:00 PM GMT).",
+        terrain: "High mountain pass & rocky descent",
+        temp: "3°C / 37°F", weather: "Windy pass, warming on descent",
+        zoneLabel: "Salkantay Pass (4,700m)",
+        zoneAdvice: "Exposed alpine pass at 4,700m. Descending rapidly afterward brings warmer temperatures and thicker air."
+      },
+      {
+        utc: Date.UTC(2026, 11, 8, 18, 0), // 13:00 PET
+        day: 2, elev: 3350, x: 355,
+        title: "Descending into the Upper Cloud Forest",
+        desc: "Dropping steadily out of barren alpine rock into lush, misty cloud forest vegetation along the Salkantay River.",
+        next: "Arrive at Chawllay Camp (2,900m) around 5:00 PM PET (10:00 PM GMT).",
+        terrain: "Cloud forest trail & river valley",
+        temp: "14°C / 57°F", weather: "Misty, humid cloud forest",
+        zoneLabel: "Upper Cloud Forest (3,350m)",
+        zoneAdvice: "Dramatic ecosystem shift: air becomes noticeably warmer and more humid with afternoon forest mist."
+      },
+      {
+        utc: Date.UTC(2026, 11, 8, 22, 0), // 17:00 PET
+        day: 2, elev: 2900, x: 398,
+        title: "Dinner & Overnight at Chawllay Camp (2,900m)",
+        desc: "Completed the 22 km Queen Stage! Enjoying dinner and a much warmer night's sleep in the cloud forest valley.",
+        next: "Day 3 morning hike through Santa Teresa Valley starting at 6:30 AM PET (11:30 AM GMT).",
+        terrain: "Cloud forest base camp",
+        temp: "14°C / 57°F", weather: "Mild cloud forest evening",
+        zoneLabel: "Chawllay Camp (2,900m)",
+        zoneAdvice: "Over 1,100m lower than Night 1—much milder nighttime temperatures and higher oxygen levels."
+      },
+      // DAY 3: Wed Dec 9
+      {
+        utc: Date.UTC(2026, 11, 9, 11, 30), // 06:30 PET
+        day: 3, elev: 2450, x: 470,
+        title: "Hiking Santa Teresa Valley Past Waterfalls",
+        desc: "Morning trek through lush high jungle alongside rushing rivers, cascading waterfalls, and passionfruit & avocado orchards.",
+        next: "Arrive at Lucmabamba Camp (2,000m) for lunch & coffee tour at 12:00 PM PET (5:00 PM GMT).",
+        terrain: "Rolling jungle valley trail",
+        temp: "20°C / 68°F", weather: "Warm & humid high jungle",
+        zoneLabel: "Santa Teresa Valley (2,450m)",
+        zoneAdvice: "Tropical high-jungle microclimate: warm, humid air with lush greenery and intermittent sun breaks."
+      },
+      {
+        utc: Date.UTC(2026, 11, 9, 17, 0), // 12:00 PET
+        day: 3, elev: 2000, x: 525,
+        title: "Lunch & Organic Coffee Tour at Lucmabamba",
+        desc: "At Lucmabamba Camp (2,000m): enjoying lunch followed by picking, roasting, and grinding fresh organic Peruvian coffee beans.",
+        next: "Optional Cocalmayo Hot Springs & dinner in jungle domes at 4:00 PM PET (9:00 PM GMT).",
+        terrain: "Coffee farm & jungle camp",
+        temp: "23°C / 73°F", weather: "Warm tropical afternoon",
+        zoneLabel: "Lucmabamba (2,000m)",
+        zoneAdvice: "Warm tropical afternoon (22–24°C). Intermittent Wi-Fi is often available at Lucmabamba."
+      },
+      {
+        utc: Date.UTC(2026, 11, 9, 21, 0), // 16:00 PET
+        day: 3, elev: 2000, x: 558,
+        title: "Hot Springs & Jungle Domes at Lucmabamba",
+        desc: "Relaxing at Santa Teresa (Cocalmayo) Hot Springs or unwinding at camp before dinner and overnight in jungle domes (2,000m).",
+        next: "Day 4 Inca Trail climb to Llactapata Ruins starting at 6:30 AM PET (11:30 AM GMT).",
+        terrain: "Jungle dome camp",
+        temp: "19°C / 66°F", weather: "Balmy jungle night",
+        zoneLabel: "Lucmabamba Overnight (2,000m)",
+        zoneAdvice: "Balmy tropical night at 2,000m—no freezing temperatures tonight."
+      },
+      // DAY 4: Thu Dec 10
+      {
+        utc: Date.UTC(2026, 11, 10, 11, 30), // 06:30 PET
+        day: 4, elev: 2450, x: 615,
+        title: "Inca Trail Climb to Llactapata Ruins (2,700m)",
+        desc: "Climbing stone steps along an original Inca Trail through cloud forest to reach Llactapata Ruins with their first distant view of Machu Picchu!",
+        next: "Descend to Hidroeléctrica for lunch at 10:30 AM PET (3:30 PM GMT).",
+        terrain: "Ancient stone Inca Trail",
+        temp: "19°C / 66°F", weather: "Misty cloud forest ridge",
+        zoneLabel: "Llactapata Ridge (2,700m)",
+        zoneAdvice: "Humid climb up stone Inca stairs; morning mist frequently parts to reveal Machu Picchu across the canyon."
+      },
+      {
+        utc: Date.UTC(2026, 11, 10, 15, 30), // 10:30 PET
+        day: 4, elev: 2150, x: 655,
+        title: "Descent to Hidroeléctrica for Lunch",
+        desc: "Descending from the Llactapata ridge down to the Urubamba River valley floor at Hidroeléctrica for a hearty lunch.",
+        next: "Start the flat 3-hour railway walk to Aguas Calientes at 1:30 PM PET (6:30 PM GMT).",
+        terrain: "Steep forest descent",
+        temp: "22°C / 72°F", weather: "Warm valley floor",
+        zoneLabel: "Hidroeléctrica (1,950m)",
+        zoneAdvice: "Warm river gorge conditions at the base of Machu Picchu mountain."
+      },
+      {
+        utc: Date.UTC(2026, 11, 10, 18, 30), // 13:30 PET
+        day: 4, elev: 2020, x: 698,
+        title: "Walking the Railway to Aguas Calientes",
+        desc: "Scenic 3-hour flat walk along the train tracks beside the rushing Urubamba River into Aguas Calientes (2,000m).",
+        next: "Hostel check-in, hot showers & celebratory dinner at 4:30 PM PET (9:30 PM GMT).",
+        terrain: "Flat riverside railway path",
+        temp: "22°C / 72°F", weather: "Warm & humid river canyon",
+        zoneLabel: "Urubamba Gorge (2,000m)",
+        zoneAdvice: "Flat walk shaded by steep canyon walls; passing showers are brief and warm."
+      },
+      {
+        utc: Date.UTC(2026, 11, 10, 21, 30), // 16:30 PET
+        day: 4, elev: 2040, x: 735,
+        title: "Hostel Check-In & Dinner in Aguas Calientes",
+        desc: "Hot showers, real beds, full 4G/Wi-Fi signal, celebratory dinner, and early sleep ahead of tomorrow's Machu Picchu visit.",
+        next: "Day 5 early bus queue for Machu Picchu at 5:00 AM PET (10:00 AM GMT).",
+        terrain: "Mountain town (Aguas Calientes)",
+        temp: "18°C / 64°F", weather: "Mild town evening",
+        zoneLabel: "Aguas Calientes (2,040m)",
+        zoneAdvice: "Full mobile coverage and Wi-Fi restored in Machu Picchu Pueblo!"
+      },
+      // DAY 5: Fri Dec 11
+      {
+        utc: Date.UTC(2026, 11, 11, 10, 0), // 05:00 PET
+        day: 5, elev: 2250, x: 765,
+        title: "Early Bus up to Machu Picchu (2,430m)",
+        desc: "Queuing early in Aguas Calientes and riding the bus up the winding Hiram Bingham switchbacks to the sanctuary gates.",
+        next: "Begin 2.5-hour guided tour of Machu Picchu at 6:30 AM PET (11:30 AM GMT).",
+        terrain: "Switchback mountain bus road",
+        temp: "16°C / 61°F", weather: "Early morning cloud mist",
+        zoneLabel: "Machu Picchu Approach (2,430m)",
+        zoneAdvice: "Classic early-morning mist rising from the Urubamba gorge around the citadel."
+      },
+      {
+        utc: Date.UTC(2026, 11, 11, 11, 30), // 06:30 PET
+        day: 5, elev: 2430, x: 800,
+        title: "Exploring Machu Picchu Citadel (2,430m)!",
+        desc: "2.5-hour guided tour of the Lost City of the Incas, followed by optional Huayna Picchu or Machu Picchu Mountain climbs.",
+        next: "Bus down to Aguas Calientes & afternoon train to Ollantaytambo at 12:00 PM PET (5:00 PM GMT).",
+        terrain: "Ancient Inca stone terraces",
+        temp: "20°C / 68°F", weather: "Dramatic clouds & sun breaks",
+        zoneLabel: "Machu Picchu Citadel (2,430m)",
+        zoneAdvice: "Mild 18–21°C temperatures with dramatic clouds drifting past Huayna Picchu."
+      },
+      {
+        utc: Date.UTC(2026, 11, 11, 17, 0), // 12:00 PET
+        day: 5, elev: 2790, x: 835,
+        title: "Bus Down & Train to Ollantaytambo",
+        desc: "Taking the bus back to Aguas Calientes for lunch, then boarding the scenic afternoon train along the Urubamba River to Ollantaytambo.",
+        next: "Transfer to private van in Ollantaytambo at 4:30 PM PET (9:30 PM GMT).",
+        terrain: "Scenic river valley railway",
+        temp: "19°C / 66°F", weather: "Sacred Valley afternoon",
+        zoneLabel: "Sacred Valley Train (2,790m)",
+        zoneAdvice: "Comfortable train ride climbing out of the cloud forest back into the Sacred Valley."
+      },
+      {
+        utc: Date.UTC(2026, 11, 11, 21, 30), // 16:30 PET
+        day: 5, elev: 3150, x: 855,
+        title: "Private Van Transfer Back to Cusco",
+        desc: "Driving through the Sacred Valley from Ollantaytambo back toward Cusco after five unforgettable days on the trail.",
+        next: "Arrive back in Cusco (~7:00 PM PET / 12:00 AM GMT) — Trek Complete!",
+        terrain: "Sacred Valley highway",
+        temp: "15°C / 59°F", weather: "Cool evening drive",
+        zoneLabel: "Sacred Valley Highway (3,150m)",
+        zoneAdvice: "Returning to higher Andean elevations as they approach Cusco."
+      },
+      {
+        utc: Date.UTC(2026, 11, 12, 0, 0), // 19:00 PET
+        day: 5, elev: 3400, x: 870,
+        title: "Trek Complete! Back in Cusco (3,400m)",
+        desc: "Arrived safely back in Cusco after completing the 5-Day Salkantay Trek to Machu Picchu! Time for Pisco Sours and celebration.",
+        next: "Celebration dinner & well-earned rest in Cusco!",
+        terrain: "Historic city of Cusco",
+        temp: "12°C / 54°F", weather: "Crisp Andean night",
+        zoneLabel: "Cusco (3,400m)",
+        zoneAdvice: "Expedition accomplished! Full city amenities and celebration mode."
+      }
+    ];
+
+    // Detailed Day Cards Data
+    const DAY_DETAILS = {
+      1: {
+        title: "Day 1: Cusco → Mollepata → Humantay Lake → Quiswarniyoc Camp",
+        subtitle: "Acclimatization & Glacial Lagoon • ~13 km (8 mi) • ~5.5 hrs hiking • Max Elev: 4,200m",
+        highlights: [
+          { pet: "05:00 AM", gmt: "10:00 AM", label: "Cusco Van Departure", detail: "Hotel pickups in Cusco (3,400m) and scenic drive out toward the Apurímac Valley." },
+          { pet: "07:35 AM", gmt: "12:35 PM", label: "Mollepata Breakfast (Departed 07:46 PET)", detail: "Breakfast & final supplies in Mollepata (2,800m), departing at 07:46 PET for the 1-hour mountain road climb." },
+          { pet: "08:45 AM", gmt: "01:45 PM", label: "Soraypampa & Quiswarniyoc Camp (4,000m)", detail: "Meet horsemen at Soraypampa (3,900m), load duffels onto mules, and hike into Quiswarniyoc Camp." },
+          { pet: "09:45 AM", gmt: "02:45 PM", label: "Ascent to Humantay Lake (4,200m)", detail: "Steep switchback climb up to the turquoise glacial lagoon beneath Mount Humantay (arriving ~11:30 PET)." },
+          { pet: "01:15 PM", gmt: "06:15 PM", label: "Hot Lunch at Quiswarniyoc Camp", detail: "Descend back to camp for lunch ahead of the afternoon thunderstorm window." },
+          { pet: "02:30 PM", gmt: "07:30 PM", label: "Afternoon Shelter, Dinner & Overnight", detail: "Shelter in glass-roofed cabanas/tents during afternoon rain, dinner, and cold overnight (0°C to 5°C)." }
+        ]
+      },
+      2: {
+        title: "Day 2: Quiswarniyoc → Salkantay Pass (4,700m) → Chawllay Camp",
+        subtitle: "Queen Stage & Highest Pass • ~22 km (13.7 mi) • ~9–10 hrs hiking • Max Elev: 4,700m",
+        highlights: [
+          { pet: "05:00 AM", gmt: "10:00 AM", label: "Early Wake-Up & Coca Tea", detail: "Hot coca tea in tents at 4,000m, breakfast, and packing before dawn." },
+          { pet: "06:00 AM", gmt: "11:00 AM", label: "Ascent of the 'Seven Snakes'", detail: "Steep 3.5-hour climb up rocky switchbacks alongside the glaciated face of Mount Salkantay." },
+          { pet: "09:30 AM", gmt: "02:30 PM", label: "Salkantay Pass (4,700m) & Descent to Lunch", detail: "Highest point of the trek! Summit photos before descending to Wayracmachay (3,850m) for lunch." },
+          { pet: "01:00 PM", gmt: "06:00 PM", label: "Descent into Lush Cloud Forest", detail: "4-hour descent into warmer, greener jungle air toward Chawllay Camp (2,900m)." },
+          { pet: "05:00 PM", gmt: "10:00 PM", label: "Dinner & Overnight at Chawllay (2,900m)", detail: "Warm dinner and restful sleep in the upper cloud forest valley." }
+        ]
+      },
+      3: {
+        title: "Day 3: Chawllay → Santa Teresa Valley → Lucmabamba Camp",
+        subtitle: "Cloud Forest & Coffee Plantations • ~16 km (10 mi) • ~6 hrs hiking • Elev: 2,000m",
+        highlights: [
+          { pet: "06:30 AM", gmt: "11:30 AM", label: "Santa Teresa Valley Hike", detail: "Morning hike past waterfalls, wild orchids, and passionfruit & avocado orchards." },
+          { pet: "12:00 PM", gmt: "05:00 PM", label: "Lunch & Organic Coffee Tour", detail: "Arrive at Lucmabamba Camp (2,000m) for lunch and roasting/grinding fresh local coffee beans." },
+          { pet: "04:00 PM", gmt: "09:00 PM", label: "Cocalmayo Hot Springs & Jungle Domes", detail: "Optional soak in Santa Teresa Hot Springs, dinner, and overnight in jungle domes (2,000m)." }
+        ]
+      },
+      4: {
+        title: "Day 4: Lucmabamba → Llactapata Ruins → Hidroeléctrica → Aguas Calientes",
+        subtitle: "Inca Trail & First Sight of Machu Picchu • ~23 km (14.3 mi) • ~8 hrs • Max Elev: 2,700m",
+        highlights: [
+          { pet: "06:30 AM", gmt: "11:30 AM", label: "Inca Trail Climb to Llactapata (2,700m)", detail: "Climb original Inca steps through cloud forest for the first distant view of Machu Picchu." },
+          { pet: "10:30 AM", gmt: "03:30 PM", label: "Descent to Hidroeléctrica for Lunch", detail: "Descend to the Urubamba River valley floor for lunch." },
+          { pet: "01:30 PM", gmt: "06:30 PM", label: "3-Hour Railway Walk to Aguas Calientes", detail: "Scenic flat walk along the train tracks beside the river to Aguas Calientes (2,000m)." },
+          { pet: "04:30 PM", gmt: "09:30 PM", label: "Hostel Check-In & Celebratory Dinner", detail: "Hot showers, real beds, full mobile/Wi-Fi signal, dinner, and early sleep." }
+        ]
+      },
+      5: {
+        title: "Day 5: Aguas Calientes → Machu Picchu → Return to Cusco",
+        subtitle: "The Lost City of the Incas • Guided Tour & Train Return • Citadel Elev: 2,430m",
+        highlights: [
+          { pet: "05:00 AM", gmt: "10:00 AM", label: "Early Bus Queue & Switchback Ride", detail: "Ride the early bus up the winding road from Aguas Calientes to Machu Picchu (2,430m)." },
+          { pet: "06:30 AM", gmt: "11:30 AM", label: "2.5-Hour Guided Tour of Machu Picchu", detail: "Explore the citadel's temples and terraces, plus optional Huayna Picchu or Machu Picchu Mountain climb." },
+          { pet: "12:00 PM", gmt: "05:00 PM", label: "Bus Down & Train to Ollantaytambo", detail: "Descend to Aguas Calientes for lunch and board the afternoon train along the Urubamba River." },
+          { pet: "04:30 PM", gmt: "09:30 PM", label: "Private Van to Cusco (Arriving ~7:00 PM PET)", detail: "Transfer in Ollantaytambo for the final drive back to Cusco — Trek Complete!" }
+        ]
+      }
+    };
+
+    // State
+    let isSimulated = false;
+    let simulatedUtc = Date.now();
+    let activeDayTab = 1;
+    let lastStatusSummary = "";
+
+    // Helper: Format time in specific timezone
+    function formatTimeInZone(dateObj, timeZone, includeSeconds = true) {
+      return new Intl.DateTimeFormat('en-GB', {
+        timeZone,
+        hour: '2-digit',
+        minute: '2-digit',
+        ...(includeSeconds ? { second: '2-digit' } : {}),
+        hour12: true
+      }).format(dateObj).toUpperCase();
+    }
+
+    function formatDateInZone(dateObj, timeZone) {
+      return new Intl.DateTimeFormat('en-GB', {
+        timeZone,
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric'
+      }).format(dateObj);
+    }
+
+    // Build SVG Elevation Path & Waypoint Dots once on load
+    function initElevationChart() {
+      const svgLine = document.getElementById('elevationLine');
+      const svgArea = document.getElementById('elevationArea');
+      const nodesGroup = document.getElementById('waypointNodes');
+
+      // Map elevation (1600m..4800m) to SVG Y (210..30)
+      const elevToY = (e) => {
+        const clamped = Math.max(1600, Math.min(4800, e));
+        return 210 - ((clamped - 1600) / (4800 - 1600)) * 180;
+      };
+
+      const pts = TIMELINE_EVENTS.map(ev => ({
+        x: ev.x,
+        y: elevToY(ev.elev),
+        elev: ev.elev,
+        title: ev.title
+      }));
+
+      let d = `M ${pts[0].x} ${pts[0].y}`;
+      for (let i = 1; i < pts.length; i++) {
+        d += ` L ${pts[i].x} ${pts[i].y}`;
+      }
+
+      svgLine.setAttribute('d', d);
+      svgArea.setAttribute('d', `${d} L ${pts[pts.length - 1].x} 215 L ${pts[0].x} 215 Z`);
+
+      // Key milestone callout dots
+      const keyIndices = [0, 4, 6, 9, 11, 14, 16, 18, 20, 22];
+      keyIndices.forEach(idx => {
+        const p = pts[idx];
+        if (!p) return;
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', p.x);
+        circle.setAttribute('cy', p.y);
+        circle.setAttribute('r', '3.5');
+        circle.setAttribute('fill', '#38bdf8');
+        circle.setAttribute('stroke', '#0f172a');
+        circle.setAttribute('stroke-width', '1.5');
+        nodesGroup.appendChild(circle);
+      });
+    }
+
+    // Interpolate current expedition state at any given UTC timestamp
+    function getExpeditionState(utcMs) {
+      const elevToY = (e) => 210 - ((Math.max(1600, Math.min(4800, e)) - 1600) / 3200) * 180;
+
+      if (utcMs <= TIMELINE_EVENTS[0].utc) {
+        const first = TIMELINE_EVENTS[0];
+        return {
+          ...first,
+          interpElev: first.elev,
+          interpX: first.x,
+          interpY: elevToY(first.elev),
+          progress: 0,
+          msToNext: TIMELINE_EVENTS[1].utc - utcMs
+        };
+      }
+
+      const last = TIMELINE_EVENTS[TIMELINE_EVENTS.length - 1];
+      if (utcMs >= last.utc) {
+        return {
+          ...last,
+          interpElev: last.elev,
+          interpX: last.x,
+          interpY: elevToY(last.elev),
+          progress: 100,
+          msToNext: 0
+        };
+      }
+
+      // Find surrounding events
+      let idx = 0;
+      for (let i = 0; i < TIMELINE_EVENTS.length - 1; i++) {
+        if (utcMs >= TIMELINE_EVENTS[i].utc && utcMs < TIMELINE_EVENTS[i + 1].utc) {
+          idx = i;
+          break;
+        }
+      }
+
+      const curr = TIMELINE_EVENTS[idx];
+      const next = TIMELINE_EVENTS[idx + 1];
+      const ratio = (utcMs - curr.utc) / (next.utc - curr.utc);
+
+      const interpElev = Math.round(curr.elev + (next.elev - curr.elev) * ratio);
+      const interpX = curr.x + (next.x - curr.x) * ratio;
+      const interpY = elevToY(interpElev);
+      const totalProgress = Math.min(100, Math.max(0, Math.round(((utcMs - TREK_START_UTC) / (TREK_END_UTC - TREK_START_UTC)) * 100)));
+
+      return {
+        ...curr,
+        interpElev,
+        interpX,
+        interpY,
+        progress: totalProgress,
+        msToNext: Math.max(0, next.utc - utcMs)
+      };
+    }
+
+    function formatCountdown(ms) {
+      if (ms <= 0) return "Completed";
+      const totalMins = Math.floor(ms / 60000);
+      const hrs = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+      if (hrs > 0) return `Next stage in ${hrs}h ${mins}m`;
+      return `Next stage in ${mins}m`;
+    }
+
+    // Update UI with either real live clock or simulated slider time
+    function updateDashboard() {
+      const nowUtc = isSimulated ? simulatedUtc : Date.now();
+      const dateObj = new Date(nowUtc);
+
+      // Update dual clocks (always show current reference time or simulated time)
+      const petStr = formatTimeInZone(dateObj, 'America/Lima', !isSimulated);
+      const gmtStr = formatTimeInZone(dateObj, 'Europe/London', !isSimulated);
+      const petShort = formatTimeInZone(dateObj, 'America/Lima', false);
+      const gmtShort = formatTimeInZone(dateObj, 'Europe/London', false);
+      const petDate = formatDateInZone(dateObj, 'America/Lima');
+
+      document.getElementById('peruClock').textContent = petStr;
+      document.getElementById('londonClock').textContent = gmtStr;
+
+      // Sync slider position if in live mode
+      if (!isSimulated) {
+        const sliderVal = Math.min(1000, Math.max(0, Math.round(((nowUtc - TREK_START_UTC) / (TREK_END_UTC - TREK_START_UTC)) * 1000)));
+        document.getElementById('timeSlider').value = sliderVal;
+      }
+
+      const state = getExpeditionState(nowUtc);
+
+      // Update Hero Card
+      document.getElementById('statusDayPill').textContent = `Day ${state.day} • ${petDate}`;
+      document.getElementById('statusDateDisplay').textContent = `${petShort} PET / ${gmtShort} GMT`;
+      document.getElementById('currentStageTitle').textContent = state.title;
+      document.getElementById('currentStageDesc').textContent = state.desc;
+      document.getElementById('nextMilestoneText').textContent = state.next;
+      document.getElementById('nextCountdownBadge').textContent = formatCountdown(state.msToNext);
+
+      document.getElementById('currentElevation').textContent = state.interpElev.toLocaleString();
+      document.getElementById('elevationFeet').textContent = `${Math.round(state.interpElev * 3.28084).toLocaleString()} ft`;
+      document.getElementById('trekProgressPct').textContent = state.progress;
+      document.getElementById('trekProgressBar').style.width = `${state.progress}%`;
+      document.getElementById('terrainBrief').textContent = state.terrain;
+      document.getElementById('zoneTemp').textContent = state.temp;
+      document.getElementById('zoneWeatherShort').textContent = state.weather;
+
+      // Update Dynamic Local Weather Box
+      document.getElementById('weatherZoneBadge').textContent = state.zoneLabel;
+      document.getElementById('dynamicWeatherMetric').textContent = state.temp;
+      document.getElementById('dynamicWeatherBody').textContent = state.zoneAdvice;
+
+      // Update SVG Live Marker
+      const marker = document.getElementById('liveMarkerGroup');
+      marker.setAttribute('transform', `translate(${state.interpX.toFixed(1)}, ${state.interpY.toFixed(1)})`);
+      document.getElementById('markerLabel').textContent = `${state.interpElev.toLocaleString()}m`;
+
+      // Store formatted summary for easy copy-sharing
+      lastStatusSummary = `🏔️ Salkantay Trek Update (Day ${state.day} • ${petDate})\n⏰ ${petShort} Peru / ${gmtShort} London\n📍 Status: ${state.title} (~${state.interpElev.toLocaleString()}m)\n🌤️ Conditions: ${state.temp} — ${state.weather}\n➡️ Up next: ${state.next}`;
+    }
+
+    // Slider Scrubbing Handler
+    function handleSliderInput(val) {
+      isSimulated = true;
+      const ratio = Number(val) / 1000;
+      simulatedUtc = TREK_START_UTC + ratio * (TREK_END_UTC - TREK_START_UTC);
+
+      document.getElementById('simNotice').classList.remove('hidden');
+      document.getElementById('resetLiveBtn').classList.remove('hidden');
+      const badge = document.getElementById('liveModeBadge');
+      badge.className = "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30";
+      badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> PREVIEW`;
+
+      const state = getExpeditionState(simulatedUtc);
+      if (state.day !== activeDayTab) {
+        selectDayTab(state.day);
+      }
+      updateDashboard();
+    }
+
+    // Quick Day Jump Buttons on Scrubber
+    function jumpToDay(dayNum) {
+      const targetEvent = TIMELINE_EVENTS.find(e => e.day === dayNum && e.title.includes("Climbing") || e.day === dayNum);
+      if (!targetEvent) return;
+      const ratio = (targetEvent.utc - TREK_START_UTC) / (TREK_END_UTC - TREK_START_UTC);
+      const sliderVal = Math.round(ratio * 1000);
+      document.getElementById('timeSlider').value = sliderVal;
+      handleSliderInput(sliderVal);
+      selectDayTab(dayNum);
+    }
+
+    // Reset back to real-world live clock
+    function resetToLive() {
+      isSimulated = false;
+      document.getElementById('simNotice').classList.add('hidden');
+      document.getElementById('resetLiveBtn').classList.add('hidden');
+      const badge = document.getElementById('liveModeBadge');
+      badge.className = "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30";
+      badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> LIVE`;
+
+      const state = getExpeditionState(Date.now());
+      selectDayTab(state.day);
+      updateDashboard();
+    }
+
+    // Render Selected Day Itinerary Card
+    function selectDayTab(dayNum) {
+      activeDayTab = dayNum;
+      document.querySelectorAll('.day-tab').forEach(btn => {
+        const d = Number(btn.getAttribute('data-day'));
+        if (d === dayNum) {
+          btn.className = "day-tab shrink-0 px-4 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-amber-500 text-slate-950 border-amber-400 shadow-md shadow-amber-500/20";
+        } else {
+          btn.className = "day-tab shrink-0 px-4 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-600";
+        }
+      });
+
+      const info = DAY_DETAILS[dayNum];
+      const container = document.getElementById('dayDetailContainer');
+
+      const itemsHtml = info.highlights.map(item => `
+        <div class="relative pl-6 pb-4 last:pb-0 border-l border-slate-700/80 ml-2">
+          <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-4 ring-slate-900"></span>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="font-mono text-xs font-semibold text-amber-400">${item.pet} PET</span>
+            <span class="text-slate-600">•</span>
+            <span class="font-mono text-xs text-sky-400">${item.gmt} GMT</span>
+            <span class="font-semibold text-sm text-white ml-1">${item.label}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${item.detail}</p>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800/90">
+          <h4 class="font-serif text-base sm:text-lg font-bold text-white">${info.title}</h4>
+          <p class="text-xs text-amber-300/90 font-medium mt-1">${info.subtitle}</p>
+        </div>
+        <div class="pt-2">
+          ${itemsHtml}
+        </div>
+      `;
+    }
+
+    // Copy status to clipboard for group chat sharing
+    function copyShareUpdate() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastStatusSummary).then(showToast).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function fallbackCopy() {
+      const ta = document.createElement('textarea');
+      ta.value = lastStatusSummary;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast();
+    }
+
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      initElevationChart();
+      const initialState = getExpeditionState(Date.now());
+      selectDayTab(initialState.day);
+      updateDashboard();
+      setInterval(updateDashboard, 1000);
+    });
+  </script>
+</body>
+</html>
